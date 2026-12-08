@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d2b">
+  <meta name="description" content="Meet the five members behind the Film Rental System.">
+  <meta name="api-base-url" content="http://localhost:8080">
+  <title>Film Rental System — Meet the Team</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="team.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#team">Skip to the team</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Film Rental System home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>FILM RENTAL SYSTEM</span>
+      </a>
+      <span class="header-note">TEAM DIRECTORY</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>MEET THE PEOPLE BEHIND THE PROJECT</p>
+        <h1 id="hero-title">One library.<br><em>Five perspectives.</em></h1>
+        <p class="hero-description">Each team member brings one part of the film rental system into focus.</p>
+        <a class="hero-link" href="#team">Meet the team <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="reel">
+          <div class="reel-center"></div>
+          <span class="reel-hole hole-one"></span>
+          <span class="reel-hole hole-two"></span>
+          <span class="reel-hole hole-three"></span>
+          <span class="reel-hole hole-four"></span>
+          <span class="reel-hole hole-five"></span>
+          <span class="reel-hole hole-six"></span>
+        </div>
+        <div class="art-label"><span>EST.</span><strong>FILM<br>LIBRARY</strong></div>
+        <span class="art-spark spark-one">✳</span>
+        <span class="art-spark spark-two">✳</span>
+      </div>
+      <div class="hero-bottom"><span>FILM · PEOPLE · PLACES</span><span>01 / 05</span></div>
+    </section>
+
+    <section class="team-section" id="team" aria-labelledby="team-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">THE TEAM</p>
+          <h2 id="team-title">Meet your table owners</h2>
+        </div>
+        <p class="section-note">Choose a member to open their table data.</p>
+      </div>
+
+      <div class="team-grid">
+        <article class="member-card">
+          <div class="portrait portrait-coral">
+            <img src="assets/team/utkarsh.jpg" alt="Portrait of Utkarsh" loading="lazy">
+            <span class="portrait-fallback" aria-hidden="true">UT</span>
+            <span class="portrait-index">01</span>
+          </div>
+          <div class="member-content">
+            <div class="member-meta"><span class="member-role">FILM OWNER</span><span class="table-tag">FILM</span></div>
+            <h3>Utkarsh</h3>
+            <p>Film catalogue, cast, categories and copy availability.</p>
+            <a class="workspace-link" data-workspace="films" href="http://localhost:8080/workspace/films/data.json">
+              <span>Open workspace</span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div class="portrait portrait-blue">
+            <img src="assets/team/janhavi.jpg" alt="Portrait of Janhavi" loading="lazy">
+            <span class="portrait-fallback" aria-hidden="true">JA</span>
+            <span class="portrait-index">02</span>
+          </div>
+          <div class="member-content">
+            <div class="member-meta"><span class="member-role">ACTOR OWNER</span><span class="table-tag">ACTOR</span></div>
+            <h3>Janhavi</h3>
+            <p>Actor profiles and the films in their filmography.</p>
+            <a class="workspace-link" data-workspace="actors" href="http://localhost:8080/workspace/actors/data.json">
+              <span>Open workspace</span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div class="portrait portrait-gold">
+            <img src="assets/team/ganesh.jpg" alt="Portrait of Ganesh" loading="lazy">
+            <span class="portrait-fallback" aria-hidden="true">GA</span>
+            <span class="portrait-index">03</span>
+          </div>
+          <div class="member-content">
+            <div class="member-meta"><span class="member-role">CATEGORY OWNER</span><span class="table-tag">CATEGORY</span></div>
+            <h3>Ganesh</h3>
+            <p>Film categories and the titles grouped under each.</p>
+            <a class="workspace-link" data-workspace="categories" href="http://localhost:8080/workspace/categories/data.json">
+              <span>Open workspace</span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div class="portrait portrait-lilac">
+            <img src="assets/team/ranjan.jpg" alt="Portrait of Ranjan" loading="lazy">
+            <span class="portrait-fallback" aria-hidden="true">RA</span>
+            <span class="portrait-index">04</span>
+          </div>
+          <div class="member-content">
+            <div class="member-meta"><span class="member-role">CUSTOMER OWNER</span><span class="table-tag">CUSTOMER</span></div>
+            <h3>Ranjan</h3>
+            <p>Customer profiles, rental history and recorded payments.</p>
+            <a class="workspace-link" data-workspace="customers" href="http://localhost:8080/workspace/customers/data.json">
+              <span>Open workspace</span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div class="portrait portrait-green">
+            <img src="assets/team/vishwanath.jpg" alt="Portrait of Vishwanath" loading="lazy">
+            <span class="portrait-fallback" aria-hidden="true">VI</span>
+            <span class="portrait-index">05</span>
+          </div>
+          <div class="member-content">
+            <div class="member-meta"><span class="member-role">STORE OWNER</span><span class="table-tag">STORE</span></div>
+            <h3>Vishwanath</h3>
+            <p>Store summaries, inventory, customers and recent rentals.</p>
+            <a class="workspace-link" data-workspace="stores" href="http://localhost:8080/workspace/stores/data.json">
+              <span>Open workspace</span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>FILM RENTAL SYSTEM</span>
+    </a>
+    <span>Five tables, one team.</span>
+  </footer>
+</body>
+</html>
+
