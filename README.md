@@ -1,18 +1,24 @@
 # Film Rental Frontend
 
-A clean, responsive static landing page for the Film Rental System team. The home screen introduces all five table owners and links each member to the matching JSON workspace.
+A responsive team landing page built with Spring Boot and Thymeleaf. The visible home screen stays focused on the Film Rental System title and five team cards.
 
-## Preview
+## Run locally
 
-Open `index.html` directly, or serve this folder with a static web server.
+Use Java 17 or newer and Maven, then run:
 
-## Connect the workspace links
+```text
+mvn spring-boot:run
+```
 
-The default backend address is `http://localhost:8080`. Change the `api-base-url` value in `index.html` if the Spring Boot backend runs at a different address. The backend must be running when someone opens a workspace.
+Open `http://localhost:8081` in a browser. The frontend uses port 8081 so the existing Film Rental System backend can continue using port 8080.
 
-## Add team photos
+## Workspace links
 
-Place the five portrait images in `assets/team/` with these filenames:
+Each card opens its member's JSON workspace on the backend. The default backend address is `http://localhost:8080`; set `FILM_RENTAL_API_BASE_URL` if it runs elsewhere.
+
+## Team photos
+
+Place the portraits in `src/main/resources/static/assets/team/` using these filenames:
 
 - `utkarsh.jpg`
 - `janhavi.jpg`
@@ -20,5 +26,5 @@ Place the five portrait images in `assets/team/` with these filenames:
 - `ranjan.jpg`
 - `vishwanath.jpg`
 
-Until the photos are added, each card displays the member's initials.
+Until the photos are added, each card shows the member's initials.
 
