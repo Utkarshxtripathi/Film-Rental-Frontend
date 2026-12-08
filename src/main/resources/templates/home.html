@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d2b">
+  <meta name="description" content="Meet the five members behind the Film Rental System.">
+  <title>Film Rental System — Meet the Team</title>
+  <link rel="stylesheet" th:href="@{/styles.css}">
+  <script th:src="@{/team.js}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#team">Skip to the team</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" th:href="@{/}" aria-label="Film Rental System home">Film Rental System</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="team-section" id="team" aria-labelledby="team-title">
+      <div class="section-heading">
+        <h1 id="team-title">Meet the Team</h1>
+      </div>
+
+      <div class="team-grid">
+        <article class="member-card" th:each="member : ${members}">
+          <div class="portrait" th:classappend="${member.portraitClass}">
+            <img th:src="@{/assets/team/{photo}(photo=${member.photoFile})}"
+                 th:alt="|Portrait of ${member.name}|" loading="lazy">
+            <span class="portrait-fallback" aria-hidden="true" th:text="${member.initials}">UT</span>
+            <span class="portrait-index" th:text="${member.number}">01</span>
+          </div>
+          <div class="member-content">
+            <div class="member-meta">
+              <span class="member-role" th:text="${member.role}">FILM OWNER</span>
+              <span class="table-tag" th:text="${member.table}">FILM</span>
+            </div>
+            <h3 th:text="${member.name}">Utkarsh</h3>
+            <p th:text="${member.description}">Film catalogue, cast, categories and copy availability.</p>
+            <a class="workspace-link" th:href="${apiBaseUrl + '/workspace/' + member.key + '/data.json'}">
+              <span>Open workspace</span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
