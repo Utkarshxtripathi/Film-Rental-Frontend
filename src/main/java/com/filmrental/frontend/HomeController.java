@@ -1,19 +1,14 @@
 package com.filmrental.frontend;
 
 import java.util.List;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class HomeController {
-    @Value("${film-rental.api-base-url:http://localhost:8080}")
-    private String apiBaseUrl;
-
     @GetMapping("/")
     public String home(Model model) {
-        model.addAttribute("apiBaseUrl", apiBaseUrl.replaceAll("/+$", ""));
         model.addAttribute("members", List.of(
                 new TeamMember("films", "Utkarsh", "FILM", "FILM OWNER", "UT", "01", "Film catalogue, cast, categories and copy availability.", "utkarsh.jpg", "portrait-coral"),
                 new TeamMember("actors", "Janhavi", "ACTOR", "ACTOR OWNER", "JA", "02", "Actor profiles and the films in their filmography.", "janhavi.jpg", "portrait-blue"),
