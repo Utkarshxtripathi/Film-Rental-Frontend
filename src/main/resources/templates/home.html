@@ -38,7 +38,7 @@
             </div>
             <h3 th:text="${member.name}">Utkarsh</h3>
             <p th:text="${member.description}">Film catalogue, cast, categories and copy availability.</p>
-            <a class="workspace-link" th:href="${apiBaseUrl + '/workspace/' + member.key + '/data.json'}">
+            <a class="workspace-link" th:href="@{/workspace/{key}(key=${member.key})}">
               <span>Open workspace</span><span class="arrow" aria-hidden="true">↗</span>
             </a>
           </div>
