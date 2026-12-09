@@ -60,7 +60,7 @@ public class WorkspaceController {
             Model model) {
         Workspace workspace = workspace(memberKey);
         populateList(model, workspace, search, Math.max(0, page), safeSize(size));
-        model.addAttribute("screenLabel", "Screen 2 · Record details");
+        model.addAttribute("screenLabel", "Record details");
         model.addAttribute("selectedKey", recordKey);
         try {
             populateDetails(model, workspace, recordKey);
@@ -143,7 +143,10 @@ public class WorkspaceController {
         try {
             api.put(recordPath(memberKey, recordKey), requestBody(memberKey, form));
             redirect.addFlashAttribute("notice", workspace.singular() + " updated successfully.");
-            return "redirect:/workspace/" + memberKey + "/records/" + pathSegment(recordKey);
+            String destinationKey = "categories".equals(memberKey)
+                    ? form.getOrDefault("name", recordKey).trim()
+                    : recordKey;
+            return "redirect:/workspace/" + memberKey + "/records/" + pathSegment(destinationKey);
         } catch (RuntimeException exception) {
             prepareForm(model, workspace, "Screen 3 · Edit record", "Edit " + workspace.singular(),
                     "/workspace/" + memberKey + "/records/" + pathSegment(recordKey) + "/edit",
@@ -246,11 +249,11 @@ public class WorkspaceController {
         List<FormField> fields = "customers".equals(workspace.key())
                 ? List.of(new FormField("firstName", "First name", "text", true, "", ""),
                         new FormField("lastName", "Last name", "text", true, "", ""),
-                        new FormField("email", "Email", "email", true, "", ""),
-                        new FormField("storeId", "Store ID", "number", true, "", "1"),
-                        new FormField("address", "Address", "text", true, "", ""),
-                        new FormField("city", "City", "text", true, "", ""),
-                        new FormField("country", "Country", "text", true, "", ""),
+                        new FormField("email", "Email (optional)", "email", false, "", ""),
+                        new FormField("storeId", "Store ID (optional)", "number", false, "", "1"),
+                        new FormField("address", "Address (optional)", "text", false, "", ""),
+                        new FormField("city", "City (optional)", "text", false, "", ""),
+                        new FormField("country", "Country (optional)", "text", false, "", ""),
                         new FormField("active", "Active customer", "checkbox", false, "", "true"))
                 : List.of(new FormField("name", "Category name", "text", true, "Up to 25 characters", ""));
         model.addAttribute("workspace", workspace);
