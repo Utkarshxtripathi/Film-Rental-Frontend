@@ -16,27 +16,27 @@ public class BackendApiClient {
     public Object getPage(String path, String search, int page, int size) {
         return client.get()
                 .uri(uri -> uri.path(path)
-                        .queryParam("search", search)
+                        .queryParam("search", "{search}")
                         .queryParam("page", page)
                         .queryParam("size", size)
-                        .build())
+                        .build(search))
                 .retrieve()
                 .body(Object.class);
     }
 
-    public Object get(String path) {
-        return client.get().uri(path).retrieve().body(Object.class);
+    public Object get(String path, Object... variables) {
+        return client.get().uri(path, variables).retrieve().body(Object.class);
     }
 
     public Object post(String path, Object body) {
         return client.post().uri(path).body(body).retrieve().body(Object.class);
     }
 
-    public Object put(String path, Object body) {
-        return client.put().uri(path).body(body).retrieve().body(Object.class);
+    public Object put(String path, Object body, Object... variables) {
+        return client.put().uri(path, variables).body(body).retrieve().body(Object.class);
     }
 
-    public Object patch(String path) {
-        return client.patch().uri(path).retrieve().body(Object.class);
+    public Object patch(String path, Object... variables) {
+        return client.patch().uri(path, variables).retrieve().body(Object.class);
     }
 }

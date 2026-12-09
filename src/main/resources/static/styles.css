@@ -172,6 +172,24 @@ a:focus-visible { outline: 3px solid #e99575; outline-offset: 3px; }
   .form-actions { justify-content: stretch; }
   .form-actions > * { flex: 1; }
 }
+
+.workspace-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 17px 0 13px; }
+.workspace-controls .table-toolbar { flex: 1 1 265px; margin: 0; }
+.workspace-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.workspace-actions .primary-button, .workspace-actions .secondary-button { min-height: 38px; }
+.secondary-button:disabled { background: #f4f5f0; border-color: var(--line); color: #687670; cursor: default; }
+.data-table .record-choice { width: 32px; padding-inline: 9px; }
+.record-marker { display: block; width: 12px; height: 12px; border: 1px solid #889991; border-radius: 50%; }
+.selected-row, .data-table tbody .selected-row:hover { background: #edf4ee; }
+.selected-row .record-marker { border-color: var(--forest); background: var(--forest); box-shadow: inset 0 0 0 2px #edf4ee; }
+.saved-label { margin-inline-start: 5px; color: #315d43; font-size: .65rem; font-weight: 700; }
+.related-view .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 0 18px; }
+.draft-message { margin-top: 16px; }
+.form-field.long-field { grid-column: 1 / -1; }
+.form-field textarea, .form-field select { width: 100%; min-height: 43px; padding: 10px 11px; border: 1px solid #dce2d9; border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-size: .8rem; }
+.form-field textarea { resize: vertical; }
+.form-field textarea:focus, .form-field select:focus { outline: 2px solid rgba(239,121,86,.35); border-color: #c86f54; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

@@ -8,7 +8,7 @@
   <link rel="stylesheet" th:href="@{/styles.css}">
 </head>
 <body>
-  <a class="skip-link" href="#records">Skip to records</a>
+  <a class="skip-link" th:href="${relatedPage ? '#related-records' : '#records'}">Skip to records</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" th:href="@{/}">Film Rental System</a>
@@ -17,70 +17,100 @@
   </header>
 
   <main class="workspace-main">
-    <div class="workspace-breadcrumb"><a th:href="@{/}">Home</a><span>/</span><span th:text="${workspace.owner + ' workspace'}">Member workspace</span></div>
+    <div class="workspace-breadcrumb">
+      <a th:href="@{/}">Home</a><span>/</span>
+      <a th:if="${relatedPage}" th:href="@{/workspace/{key}(key=${workspace.key},search=${search},page=${page},size=${size})}"
+         th:text="${workspace.owner + ' workspace'}">Workspace</a>
+      <span th:unless="${relatedPage}" th:text="${workspace.owner + ' workspace'}">Member workspace</span>
+      <span th:if="${relatedPage}">/ Related records</span>
+    </div>
     <section class="workspace-heading">
       <div>
         <p class="eyebrow" th:text="${screenLabel}">Screen 1 · Master table</p>
-        <h1><span th:text="${workspace.owner}">Utkarsh</span><span class="heading-suffix">’s workspace</span></h1>
-        <p class="workspace-description" th:text="${workspace.description}">Browse records from this member's table.</p>
+        <h1 th:unless="${relatedPage}"><span th:text="${workspace.owner}">Utkarsh</span><span class="heading-suffix">’s workspace</span></h1>
+        <h1 id="related-title" th:if="${relatedPage}" th:text="${detailTitle ?: 'Related records'}">Related records</h1>
+        <p class="workspace-description" th:unless="${relatedPage}" th:text="${workspace.description}">Browse records from this member's table.</p>
       </div>
-      <a class="primary-button" th:if="${workspace.canCreate}" th:href="@{/workspace/{key}/new(key=${workspace.key})}">
-        <span aria-hidden="true">＋</span> Add <span th:text="${workspace.singular}">record</span>
-      </a>
+      <a class="secondary-button" th:if="${relatedPage and selectedKey != null}"
+         th:href="@{/workspace/{key}/records/{recordKey}(key=${workspace.key},recordKey=${selectedKey},search=${search},page=${page},size=${size})}">← Back to workspace</a>
+      <a class="secondary-button" th:if="${relatedPage and selectedKey == null}"
+         th:href="@{/workspace/{key}(key=${workspace.key},search=${search},page=${page},size=${size})}">← Back to workspace</a>
     </section>
 
-    <div class="notice-banner" th:if="${notice != null}" th:text="${notice}">Saved.</div>
+    <div class="notice-banner" th:if="${notice != null}" role="status" th:text="${notice}">Saved.</div>
     <div class="error-banner" th:if="${backendError != null}" role="alert" th:text="${backendError}">Backend connection problem.</div>
+    <div class="error-banner" th:if="${detailError != null}" role="alert" th:text="${detailError}">The record could not be loaded.</div>
 
-    <div class="workspace-layout" th:classappend="${hasDetail} ? ' has-detail' : ''" id="records">
-      <section class="data-card" aria-labelledby="records-title">
+    <div class="workspace-layout" th:classappend="${relatedPage ? ' related-view' : ' has-detail'}" id="records">
+      <section class="data-card" th:unless="${relatedPage}" aria-labelledby="records-title">
         <div class="card-heading">
-          <div>
-            <p class="card-kicker">DATABASE TABLE</p>
-            <h2 id="records-title" th:text="${workspace.singular + ' records'}">Film records</h2>
-          </div>
+          <h2 id="records-title" th:text="${workspace.singular + ' records'}">Film records</h2>
           <span class="result-count"><strong th:text="${total}">0</strong> records</span>
         </div>
 
-        <form class="table-toolbar" method="get" th:action="@{/workspace/{key}(key=${workspace.key})}">
-          <label class="search-box">
-            <span class="visually-hidden">Search records</span>
-            <input type="search" name="search" th:value="${search}" placeholder="Search this table">
-          </label>
-          <label class="page-size-label">Rows
-            <select name="size" onchange="this.form.submit()">
-              <option value="5" th:selected="${size == 5}">5</option>
-              <option value="10" th:selected="${size == 10}">10</option>
-              <option value="20" th:selected="${size == 20}">20</option>
-            </select>
-          </label>
-          <button class="secondary-button" type="submit">Search</button>
-        </form>
+        <div class="workspace-controls">
+          <form class="table-toolbar" method="get" th:action="@{/workspace/{key}(key=${workspace.key})}">
+            <label class="search-box">
+              <span class="visually-hidden">Search records</span>
+              <input type="search" name="search" th:value="${search}" placeholder="Search this table">
+            </label>
+            <label class="page-size-label">Rows
+              <select name="size" onchange="this.form.requestSubmit()">
+                <option value="5" th:selected="${size == 5}">5</option>
+                <option value="10" th:selected="${size == 10}">10</option>
+                <option value="20" th:selected="${size == 20}">20</option>
+              </select>
+            </label>
+            <button class="secondary-button" type="submit">Search</button>
+          </form>
+          <div class="workspace-actions">
+            <a class="primary-button" th:href="@{/workspace/{key}/new(key=${workspace.key})}">Add new record</a>
+            <a class="secondary-button" th:if="${selectedKey != null}"
+               th:href="@{/workspace/{key}/records/{recordKey}/edit(key=${workspace.key},recordKey=${selectedKey})}">Edit</a>
+            <button class="secondary-button" th:unless="${selectedKey != null}" type="button" disabled>Edit</button>
+            <th:block th:if="${workspace.canArchive}">
+              <form th:if="${canArchiveSelected}" method="post"
+                    th:action="@{/workspace/{key}/records/{recordKey}/archive(key=${workspace.key},recordKey=${selectedKey})}"
+                    onsubmit="return confirm('Archive the selected record?')">
+                <button class="secondary-button" type="submit">Archive</button>
+              </form>
+              <button class="secondary-button" th:unless="${canArchiveSelected}" type="button" disabled>Archive</button>
+            </th:block>
+          </div>
+        </div>
 
-        <div class="table-scroll" th:if="${hasRows}">
+        <div class="table-scroll" th:unless="${rows.isEmpty()}">
           <table class="data-table">
             <thead>
-              <tr><th th:each="column : ${columns}" scope="col" th:text="${column.label}">Field</th></tr>
+              <tr><th scope="col"><span class="visually-hidden">Selection</span></th>
+                <th th:each="column : ${workspace.columns}" scope="col" th:text="${column.label}">Field</th></tr>
             </thead>
             <tbody>
-              <tr th:each="row : ${rows}">
-                <td th:each="column : ${columns}">
-                  <a class="record-link"
-                     th:if="${column.key == workspace.recordKey}"
-                     th:href="@{/workspace/{key}/records/{recordKey}(key=${workspace.key},recordKey=${row[workspace.recordKey]},search=${search},page=${page},size=${size})}"
-                     th:text="${row[column.key] != null ? row[column.key] : '—'}">Record</a>
-                  <span th:unless="${column.key == workspace.recordKey}"
-                        th:text="${row[column.key] != null ? row[column.key] : '—'}">Value</span>
+              <tr th:each="row : ${rows}"
+                  th:with="rowKey=${row[workspace.idField].toString()}, selected=${rowKey.equals(selectedKey)}, recordUrl=@{/workspace/{key}/records/{recordKey}(key=${workspace.key},recordKey=${rowKey},search=${search},page=${page},size=${size})}"
+                  th:classappend="${selected ? 'selected-row' : ''}">
+                <td class="record-choice">
+                  <a class="record-marker" th:href="${recordUrl}" tabindex="-1" aria-hidden="true"></a>
+                  <span th:if="${selected}" class="visually-hidden">Selected</span>
+                </td>
+                <td th:each="column : ${workspace.columns}" th:with="cell=${row[column.key]}">
+                  <a class="record-link" th:if="${column.key == workspace.labelField}"
+                     th:href="${recordUrl}"
+                     th:attr="aria-current=${selected ? 'true' : null}"
+                     th:text="${cell ?: 'View record'}">Record</a>
+                  <span class="saved-label" th:if="${rowKey.equals(savedKey) and column.key == workspace.labelField}">Saved</span>
+                  <span th:if="${column.key == 'active'}" th:text="${cell == false ? 'Inactive' : 'Active'}">Active</span>
+                  <span th:if="${column.key == 'id' and rowKey.startsWith('draft-')}">New</span>
+                  <span th:if="${column.key != workspace.labelField and column.key != 'active' and !(column.key == 'id' and rowKey.startsWith('draft-'))}"
+                        th:text="${cell ?: '—'}">Value</span>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <div class="empty-state" th:unless="${hasRows}">
-          <span class="empty-mark" aria-hidden="true">⌕</span>
+        <div class="empty-state" th:if="${rows.isEmpty()}">
           <h3>No records to show</h3>
-          <p th:if="${backendError == null}">Try another search, or check that the backend has records available.</p>
-          <p th:if="${backendError != null}">The table will appear when the backend is reachable.</p>
+          <p th:if="${backendError == null}">Try another search.</p>
         </div>
 
         <div class="table-footer">
@@ -94,45 +124,48 @@
         </div>
       </section>
 
-      <aside class="detail-card" th:if="${hasDetail}" aria-labelledby="detail-title">
-        <div class="card-heading detail-heading">
+      <section class="detail-card" id="related-records" th:attr="aria-labelledby=${relatedPage and selectedKey != null ? 'related-title' : 'detail-title'}">
+        <div class="card-heading detail-heading" th:unless="${relatedPage and selectedKey != null}">
           <div>
-            <p class="card-kicker">SELECTED RECORD</p>
-            <h2 id="detail-title" th:text="${detailTitle}">Record details</h2>
+            <p class="card-kicker" th:if="${selectedKey != null}">SELECTED RECORD</p>
+            <h2 id="detail-title" th:text="${detailTitle ?: 'Related records'}">Related records</h2>
           </div>
-          <span class="detail-dot" aria-hidden="true"></span>
+          <span class="detail-dot" th:if="${selectedKey != null}" aria-hidden="true"></span>
         </div>
-        <div class="detail-actions" th:if="${workspace.canCreate}">
-          <a class="secondary-button" th:href="@{/workspace/{key}/records/{recordKey}/edit(key=${workspace.key},recordKey=${selectedKey})}">Edit record</a>
-          <form th:if="${workspace.key == 'customers'}" method="post"
-                th:action="@{/workspace/customers/records/{recordKey}/archive(recordKey=${selectedKey})}"
-                onsubmit="return confirm('Archive this customer?')">
-            <button class="text-button" type="submit">Archive</button>
-          </form>
-        </div>
-        <dl class="detail-fields">
-          <div class="detail-field" th:each="field : ${detailFields}">
-            <dt th:text="${field.label}">Field</dt><dd th:text="${field.value}">Value</dd>
+        <th:block th:if="${selectedKey != null}">
+          <dl class="detail-fields">
+            <div class="detail-field" th:each="field : ${detailFields}">
+              <dt th:text="${field.label}">Field</dt><dd th:text="${field.value}">Value</dd>
+            </div>
+          </dl>
+          <a class="detail-back" th:unless="${relatedPage}"
+             th:href="@{/workspace/{key}/records/{recordKey}/related(key=${workspace.key},recordKey=${selectedKey},search=${search},page=${page},size=${size})}">View all related records →</a>
+          <p class="related-empty draft-message" th:if="${draftRecord}">This new record has no linked records yet.</p>
+          <div class="related-grid" th:unless="${draftRecord}">
+            <section class="related-section" th:each="section : ${relatedSections}">
+              <div class="related-heading">
+                <h3 th:text="${section.title}">Related records</h3>
+                <span th:unless="${section.unavailable}" th:text="${section.rows.size()}">0</span>
+              </div>
+              <p class="related-empty" th:if="${section.unavailable}">Could not load these records.</p>
+              <div class="related-table-scroll" th:unless="${section.rows.isEmpty()}">
+                <table class="related-table">
+                  <thead><tr><th scope="col" th:each="column : ${section.columns}" th:text="${column.label}">Field</th></tr></thead>
+                  <tbody>
+                    <tr th:each="relatedRow : ${relatedPage ? section.rows : section.preview()}">
+                      <td th:each="column : ${section.columns}" th:with="cell=${relatedRow[column.key]}"
+                          th:text="${column.key == 'active' and cell != null ? (cell ? 'Active' : 'Inactive') : (cell ?: '—')}">Value</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="related-empty" th:if="${!section.unavailable and section.rows.isEmpty()}">No linked records.</p>
+            </section>
           </div>
-        </dl>
-        <section class="related-section" th:each="section : ${relatedSections}">
-          <div class="related-heading"><h3 th:text="${section.title}">Related records</h3><span th:text="${section.rows.size()}">0</span></div>
-          <div class="related-table-scroll" th:if="${!section.rows.isEmpty()}">
-            <table class="related-table">
-              <thead><tr><th th:each="column : ${section.columns}" th:text="${column.label}">Field</th></tr></thead>
-              <tbody>
-                <tr th:each="relatedRow : ${section.rows}">
-                  <td th:each="column : ${section.columns}" th:text="${relatedRow[column.key] != null ? relatedRow[column.key] : '—'}">Value</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="related-empty" th:if="${section.rows.isEmpty()}">No linked records found.</p>
-        </section>
-        <a class="detail-back" th:href="@{/workspace/{key}(key=${workspace.key},search=${search},page=${page},size=${size})}">← Back to table</a>
-      </aside>
+        </th:block>
+        <p class="related-empty draft-message" th:if="${selectedKey == null and detailError == null}">Select a record to see its details and related data.</p>
+      </section>
     </div>
-    <p class="workspace-note">Workspace data is loaded from the Film Rental System backend.</p>
   </main>
 </body>
 </html>

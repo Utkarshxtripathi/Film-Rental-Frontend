@@ -14,7 +14,7 @@ Open `http://localhost:8081` in a browser. The frontend uses port 8081 so the ex
 
 ## Workspaces and screens
 
-Each member card opens a searchable, paginated table with a record detail view:
+Each member card opens a searchable, paginated table. Select a record by name to see its details and related data. Use **Add new record** or **Edit** above the table. Saving returns to the workspace and selects the saved record.
 
 - **Utkarsh:** films, cast, categories and store availability
 - **Janhavi:** actors and filmographies
@@ -22,7 +22,9 @@ Each member card opens a searchable, paginated table with a record detail view:
 - **Ranjan:** customers, rentals and payments; add, edit and archive customers
 - **Vishwanath:** stores, inventory, customers and recent rentals
 
-The frontend server calls the backend, so browser CORS configuration is not needed. The default backend address is `http://localhost:8080`; set `FILM_RENTAL_API_BASE_URL` if it runs elsewhere. Start the MySQL-backed backend before opening a workspace.
+Film, actor and store changes are stored in the browser's workspace session because those APIs are read-only. Existing records still load their related data from the backend. Category and customer changes are saved through their write APIs.
+
+The frontend server calls the backend, so browser CORS configuration is not needed. The default backend address is `http://localhost:8080`. If your backend uses another port or host, set `FILM_RENTAL_API_BASE_URL` in the environment or in a local `.env` file in the frontend folder. For example, use `FILM_RENTAL_API_BASE_URL=http://localhost:5000` when the backend listens on port 5000. Start the MySQL-backed backend before opening a workspace.
 
 ## Team photos
 
