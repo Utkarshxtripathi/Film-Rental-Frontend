@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d2b">
+  <title th:text="${formTitle + ' · Film Rental System'}">Edit record</title>
+  <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+  <a class="skip-link" href="#record-form">Skip to form</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" th:href="@{/}">Film Rental System</a>
+      <a class="back-link" th:href="@{/workspace/{key}(key=${workspace.key})}" th:text="${'← ' + workspace.owner + ' workspace'}">← Workspace</a>
+    </div>
+  </header>
+  <main class="workspace-main form-page">
+    <div class="workspace-breadcrumb"><a th:href="@{/}">Home</a><span>/</span><a th:href="@{/workspace/{key}(key=${workspace.key})}" th:text="${workspace.owner + ' workspace'}">Workspace</a><span>/</span><span th:text="${screenLabel}">Screen</span></div>
+    <section class="workspace-heading form-heading">
+      <div><p class="eyebrow" th:text="${screenLabel}">Screen 2 · Add record</p><h1 th:text="${formTitle}">Add record</h1><p class="workspace-description" th:text="${'Update the ' + workspace.singular.toLowerCase() + ' data stored by the backend.'}">Update backend data.</p></div>
+    </section>
+    <div class="form-card" id="record-form">
+      <div class="error-banner form-error" th:if="${formError != null}" role="alert" th:text="${formError}">Please check the values and try again.</div>
+      <form method="post" th:action="${formAction}">
+        <div class="form-grid">
+          <div class="form-field" th:each="field : ${formFields}" th:classappend="${field.type == 'checkbox'} ? ' checkbox-field' : ''">
+            <label th:if="${field.type != 'checkbox'}" th:for="${field.key}" th:text="${field.label}">Field</label>
+            <input th:if="${field.type != 'checkbox'}" th:id="${field.key}" th:name="${field.key}" th:type="${field.type}"
+                   th:value="${values[field.key] != null ? values[field.key] : field.defaultValue}"
+                   th:placeholder="${field.placeholder}" th:required="${field.required}"
+                   th:attr="maxlength=${field.key == 'name' ? 25 : null}">
+            <label class="checkbox-label" th:if="${field.type == 'checkbox'}" th:for="${field.key}">
+              <input th:id="${field.key}" th:name="${field.key}" type="checkbox" value="true"
+                     th:checked="${values[field.key] == true or values[field.key] == 'true'}">
+              <span th:text="${field.label}">Active</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <a class="secondary-button" th:href="${cancelUrl}">Cancel</a>
+          <button class="primary-button" type="submit" th:text="${submitLabel}">Save record</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
