@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d2b">
+  <title th:text="${workspace.owner + ' · ' + workspace.singular + ' workspace'}">Workspace</title>
+  <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+  <a class="skip-link" href="#records">Skip to records</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" th:href="@{/}">Film Rental System</a>
+      <a class="back-link" th:href="@{/}">← Meet the team</a>
+    </div>
+  </header>
+
+  <main class="workspace-main">
+    <div class="workspace-breadcrumb"><a th:href="@{/}">Home</a><span>/</span><span th:text="${workspace.owner + ' workspace'}">Member workspace</span></div>
+    <section class="workspace-heading">
+      <div>
+        <p class="eyebrow" th:text="${screenLabel}">Screen 1 · Master table</p>
+        <h1><span th:text="${workspace.owner}">Utkarsh</span><span class="heading-suffix">’s workspace</span></h1>
+        <p class="workspace-description" th:text="${workspace.description}">Browse records from this member's table.</p>
+      </div>
+      <a class="primary-button" th:if="${workspace.canCreate}" th:href="@{/workspace/{key}/new(key=${workspace.key})}">
+        <span aria-hidden="true">＋</span> Add <span th:text="${workspace.singular}">record</span>
+      </a>
+    </section>
+
+    <div class="notice-banner" th:if="${notice != null}" th:text="${notice}">Saved.</div>
+    <div class="error-banner" th:if="${backendError != null}" role="alert" th:text="${backendError}">Backend connection problem.</div>
+
+    <div class="workspace-layout" th:classappend="${hasDetail} ? ' has-detail' : ''" id="records">
+      <section class="data-card" aria-labelledby="records-title">
+        <div class="card-heading">
+          <div>
+            <p class="card-kicker">DATABASE TABLE</p>
+            <h2 id="records-title" th:text="${workspace.singular + ' records'}">Film records</h2>
+          </div>
+          <span class="result-count"><strong th:text="${total}">0</strong> records</span>
+        </div>
+
+        <form class="table-toolbar" method="get" th:action="@{/workspace/{key}(key=${workspace.key})}">
+          <label class="search-box">
+            <span class="visually-hidden">Search records</span>
+            <input type="search" name="search" th:value="${search}" placeholder="Search this table">
+          </label>
+          <label class="page-size-label">Rows
+            <select name="size" onchange="this.form.submit()">
+              <option value="5" th:selected="${size == 5}">5</option>
+              <option value="10" th:selected="${size == 10}">10</option>
+              <option value="20" th:selected="${size == 20}">20</option>
+            </select>
+          </label>
+          <button class="secondary-button" type="submit">Search</button>
+        </form>
+
+        <div class="table-scroll" th:if="${hasRows}">
+          <table class="data-table">
+            <thead>
+              <tr><th th:each="column : ${columns}" scope="col" th:text="${column.label}">Field</th></tr>
+            </thead>
+            <tbody>
+              <tr th:each="row : ${rows}">
+                <td th:each="column : ${columns}">
+                  <a class="record-link"
+                     th:if="${column.key == workspace.recordKey}"
+                     th:href="@{/workspace/{key}/records/{recordKey}(key=${workspace.key},recordKey=${row[workspace.recordKey]},search=${search},page=${page},size=${size})}"
+                     th:text="${row[column.key] != null ? row[column.key] : '—'}">Record</a>
+                  <span th:unless="${column.key == workspace.recordKey}"
+                        th:text="${row[column.key] != null ? row[column.key] : '—'}">Value</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" th:unless="${hasRows}">
+          <span class="empty-mark" aria-hidden="true">⌕</span>
+          <h3>No records to show</h3>
+          <p th:if="${backendError == null}">Try another search, or check that the backend has records available.</p>
+          <p th:if="${backendError != null}">The table will appear when the backend is reachable.</p>
+        </div>
+
+        <div class="table-footer">
+          <span>Page <strong th:text="${page + 1}">1</strong> of <strong th:text="${totalPages}">1</strong></span>
+          <nav class="pager" aria-label="Table pages">
+            <a th:if="${page > 0}" th:href="@{/workspace/{key}(key=${workspace.key},search=${search},page=${page - 1},size=${size})}">Previous</a>
+            <span th:unless="${page > 0}" class="pager-disabled">Previous</span>
+            <a th:if="${page + 1 < totalPages}" th:href="@{/workspace/{key}(key=${workspace.key},search=${search},page=${page + 1},size=${size})}">Next</a>
+            <span th:unless="${page + 1 < totalPages}" class="pager-disabled">Next</span>
+          </nav>
+        </div>
+      </section>
+
+      <aside class="detail-card" th:if="${hasDetail}" aria-labelledby="detail-title">
+        <div class="card-heading detail-heading">
+          <div>
+            <p class="card-kicker">SELECTED RECORD</p>
+            <h2 id="detail-title" th:text="${detailTitle}">Record details</h2>
+          </div>
+          <span class="detail-dot" aria-hidden="true"></span>
+        </div>
+        <div class="detail-actions" th:if="${workspace.canCreate}">
+          <a class="secondary-button" th:href="@{/workspace/{key}/records/{recordKey}/edit(key=${workspace.key},recordKey=${selectedKey})}">Edit record</a>
+          <form th:if="${workspace.key == 'customers'}" method="post"
+                th:action="@{/workspace/customers/records/{recordKey}/archive(recordKey=${selectedKey})}"
+                onsubmit="return confirm('Archive this customer?')">
+            <button class="text-button" type="submit">Archive</button>
+          </form>
+        </div>
+        <dl class="detail-fields">
+          <div class="detail-field" th:each="field : ${detailFields}">
+            <dt th:text="${field.label}">Field</dt><dd th:text="${field.value}">Value</dd>
+          </div>
+        </dl>
+        <section class="related-section" th:each="section : ${relatedSections}">
+          <div class="related-heading"><h3 th:text="${section.title}">Related records</h3><span th:text="${section.rows.size()}">0</span></div>
+          <div class="related-table-scroll" th:if="${!section.rows.isEmpty()}">
+            <table class="related-table">
+              <thead><tr><th th:each="column : ${section.columns}" th:text="${column.label}">Field</th></tr></thead>
+              <tbody>
+                <tr th:each="relatedRow : ${section.rows}">
+                  <td th:each="column : ${section.columns}" th:text="${relatedRow[column.key] != null ? relatedRow[column.key] : '—'}">Value</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="related-empty" th:if="${section.rows.isEmpty()}">No linked records found.</p>
+        </section>
+        <a class="detail-back" th:href="@{/workspace/{key}(key=${workspace.key},search=${search},page=${page},size=${size})}">← Back to table</a>
+      </aside>
+    </div>
+    <p class="workspace-note">Workspace data is loaded from the Film Rental System backend.</p>
+  </main>
+</body>
+</html>
