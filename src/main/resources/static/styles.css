@@ -33,7 +33,7 @@ a { color: inherit; }
 .portrait::before { width: 155px; height: 155px; }
 .portrait::after { width: 118px; height: 118px; }
 .portrait-coral { background: #f3ddd1; }.portrait-blue { background: #d9e5eb; }.portrait-gold { background: #eee4c9; }.portrait-lilac { background: #e7dfea; }.portrait-green { background: #d9e5d8; }
-.portrait img { position: absolute; z-index: 2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s ease; }
+.portrait img { position: absolute; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; opacity: 0; transition: opacity .2s ease; }
 .portrait img.is-loaded { opacity: 1; }
 .portrait-fallback { position: relative; z-index: 1; color: rgba(20,45,43,.82); font-family: var(--serif); font-size: 3.8rem; letter-spacing: -.09em; }
 .portrait-index { position: absolute; z-index: 3; right: 12px; bottom: 11px; min-width: 28px; height: 25px; padding: 0 7px; display: grid; place-items: center; border: 1px solid rgba(20,45,43,.17); border-radius: 99px; background: rgba(255,254,250,.7); color: var(--ink); font-size: .63rem; font-weight: 800; }

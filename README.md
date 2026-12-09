@@ -28,12 +28,12 @@ The frontend server calls the backend, so browser CORS configuration is not need
 
 ## Team photos
 
-Place the portraits in `src/main/resources/static/assets/team/` using these filenames:
+The home page loads the portraits from `src/main/resources/static/assets/team/`:
 
 - `utkarsh.jpg`
 - `janhavi.jpg`
 - `ganesh.jpg`
-- `ranjan.jpg`
-- `vishwanath.jpg`
+- `ranjan.png`
+- `vishwanath.png`
 
-Until the photos are added, each card shows the member's initials.
+If a portrait is missing, its card shows the member's initials.
